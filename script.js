@@ -24,7 +24,7 @@ const animationStates = [
 		name: 'jump',
 		frames: 7,
 	}
-};
+];
 
 animationStates.forEach((state, index) => {
 	let frames = {
@@ -43,7 +43,7 @@ console.log(spriteAnimations);
 function animate() {
 	ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 	let position = Math.floor(gameFrame/staggerFrame) % spriteAnimations["idle"].loc.length;
-	
+
 	let frameX = spriteWidth * position;
 	let frameY = animationStates["idle"].loc[position].y;
 	ctx.drawImage(playerImage, frameX, frameY * spriteHeight, spriteWidth, spriteHeight, 0, 0, spriteWidth, spriteHeight);
