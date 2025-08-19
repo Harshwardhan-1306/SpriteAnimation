@@ -10,9 +10,6 @@ playerImage.src = './assets/shadow_dog.png';
 const spriteWidth = 575;
 const spriteHeight = 523;
 
-let frameX = 0;
-let frameY = 0;
-
 let gameFrame = 0;
 let staggerFrame = 15;
 
@@ -27,11 +24,11 @@ const animationStates = [
 		name: 'jump',
 		frames: 7,
 	}
-];
+};
 
 animationStates.forEach((state, index) => {
 	let frames = {
-		loc: []
+		loc: [],
 	}
 	for(let j = 0; j < state.frames; j++) {
 		let positionX = j * spriteWidth;
@@ -45,8 +42,10 @@ console.log(spriteAnimations);
 
 function animate() {
 	ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-	let position = Math.floor(gameFrame/staggerFrame) % 7;
-	frameX = spriteWidth * position;
+	let position = Math.floor(gameFrame/staggerFrame) % spriteAnimations["idle"].loc.length;
+	
+	let frameX = spriteWidth * position;
+	let frameY = animationStates["idle"].loc[position].y;
 	ctx.drawImage(playerImage, frameX, frameY * spriteHeight, spriteWidth, spriteHeight, 0, 0, spriteWidth, spriteHeight);
 	gameFrame++;
 	requestAnimationFrame(animate);
