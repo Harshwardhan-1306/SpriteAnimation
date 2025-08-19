@@ -25,27 +25,27 @@ const animationStates = [
 	},
 	{
 		name: 'jump',
-		frame: 7,
+		frames: 7,
 	}
 ];
 
 animationStates.forEach((state, index) => {
-	let frame = {
+	let frames = {
 		loc: []
 	}
-	for(let j = 0; j < state.frame; j++) {
+	for(let j = 0; j < state.frames; j++) {
 		let positionX = j * spriteWidth;
 		let positionY = index * spriteHeight;
 		frames.loc.push({x: positionX, y: positionY});
 	}
-	spriteAnimations[state.name] = frame;
+	spriteAnimations[state.name] = frames;
 });
 
 console.log(spriteAnimations);
 
 function animate() {
 	ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-	let position = Math.floor(gameFrame/staggerFrame) % 6;
+	let position = Math.floor(gameFrame/staggerFrame) % 7;
 	frameX = spriteWidth * position;
 	ctx.drawImage(playerImage, frameX, frameY * spriteHeight, spriteWidth, spriteHeight, 0, 0, spriteWidth, spriteHeight);
 	gameFrame++;
